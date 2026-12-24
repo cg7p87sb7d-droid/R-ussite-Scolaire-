@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0a0f2c">
+  <title>Réussite Scolaire — Préparez le BEPC</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="bg-decor" aria-hidden="true"></div>
+
+  <header id="app-header">
+    <div class="logo-row">
+      <img src="assets/logo.svg" alt="Logo" class="logo-img">
+      <span class="logo-text">RÉUSSITE SCOLAIRE</span>
+    </div>
+    <div id="premium-badge" class="premium-badge" style="display:none">👑 PREMIUM</div>
+    <div id="streak-badge" class="streak-badge">
+      <span>🔥</span> <span id="streak-count">0</span>
+    </div>
+  </header>
+
+  <p class="disclaimer">Quiz BEPC en mathématiques et français — contenu pédagogique original.</p>
+
+  <!-- Accueil -->
+  <main id="view-home" class="view active">
+    <section class="hero">
+      <div class="hero-card">
+        <p class="hero-kicker">Votre réussite au BEPC commence ici</p>
+        <h1 class="hero-title">PRÉPAREZ<br><span>LE BEPC</span><br>EN MATHS &amp; FRANÇAIS</h1>
+        <p class="hero-sub">Quiz BEPC corrigés instantanément<br>avec explications ✅</p>
+        <button id="btn-start" class="btn btn-primary btn-lg">▶ COMMENCER MES RÉVISIONS</button>
+      </div>
+    </section>
+
+    <section class="stats-row">
+      <div class="stat-card">
+        <span class="stat-num" id="stat-sections">0</span>
+        <span class="stat-label">Sections faites</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="stat-answers">0</span>
+        <span class="stat-label">Questions répondues</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="stat-score">0%</span>
+        <span class="stat-label">Meilleur score</span>
+      </div>
+    </section>
+
+    <section class="categories">
+      <h2 class="section-title">Choisissez votre matière</h2>
+      <div id="section-grid" class="category-grid"></div>
+    </section>
+  </main>
+
+  <!-- Lecture : choix du passage -->
+  <main id="view-passages" class="view">
+    <div class="lesson-header">
+      <button id="btn-back-passages" class="btn btn-icon">←</button>
+      <div class="lesson-title-block">
+        <h2>📖 Lecture</h2>
+        <p>Choisissez un texte</p>
+      </div>
+    </div>
+    <div id="passage-list" class="phrase-list"></div>
+  </main>
+
+  <!-- Quiz / Passage -->
+  <main id="view-quiz" class="view">
+    <div class="lesson-header">
+      <button id="btn-back-quiz" class="btn btn-icon">←</button>
+      <div class="lesson-title-block">
+        <h2 id="quiz-title">Quiz</h2>
+        <p id="quiz-counter">Question 1 / 10</p>
+      </div>
+      <div class="quiz-score">⭐ <span id="quiz-score">0</span></div>
+    </div>
+    <div class="progress-bar"><div id="quiz-progress"></div></div>
+
+    <div id="passage-text" class="passage-text" style="display:none"></div>
+    <div id="quiz-body" class="quiz-body"></div>
+    <div id="quiz-result" class="quiz-result" style="display:none"></div>
+  </main>
+
+  <!-- Profil -->
+  <main id="view-profile" class="view">
+    <div class="profile-card">
+      <div class="profile-avatar">🎓</div>
+      <h2>Ma progression</h2>
+      <div class="profile-stats">
+        <div class="pstat"><span id="p-sections">0</span><label>Sections</label></div>
+        <div class="pstat"><span id="p-answers">0</span><label>Questions</label></div>
+        <div class="pstat"><span id="p-streak">0</span><label>Jours 🔥</label></div>
+        <div class="pstat"><span id="p-score">0%</span><label>Score</label></div>
+      </div>
+
+      <div class="profile-actions">
+        <div class="voice-settings">
+          <h3>🔊 Prononciation</h3>
+          <p id="voice-info" class="voice-info"></p>
+          <label class="voice-label">Voix :</label>
+          <select id="voice-select" class="voice-select"></select>
+          <label class="voice-label">Vitesse :</label>
+          <div class="speed-row">
+            <button class="speed-btn" data-speed="0.7">🐢 Lent</button>
+            <button class="speed-btn active" data-speed="0.9">🚶 Normal</button>
+            <button class="speed-btn" data-speed="1.1">🏃 Rapide</button>
+          </div>
+        </div>
+
+        <div id="license-status" class="license-status"></div>
+        <button id="btn-deactivate-license" class="btn btn-danger" style="display:none;margin-bottom:16px">🔓 Désactiver le Premium</button>
+
+        <div id="license-activate" class="license-activate">
+          <h3>👑 Devenez Premium</h3>
+          <p>Débloquez les Mathématiques BEPC avec une clé d'activation.</p>
+          <div class="buy-info">
+            <p class="buy-title">📲 Comment acheter votre clé ?</p>
+            <ol class="buy-steps">
+              <li>Envoyez votre paiement sur l'un de ces numéros :</li>
+              <li>💚 <b>MTN MoMo :</b> +229 01 96 62 20 47</li>
+              <li>💙 <b>Moov Money :</b> +229 01 94 77 61 14</li>
+              <li>Recevez votre clé (format <b>SCH-XXXX-XXXX</b>)</li>
+              <li>Entrez-la ci-dessous pour débloquer !</li>
+            </ol>
+          </div>
+          <input id="license-input" type="text" placeholder="SCH-XXXX-XXXX" autocapitalize="characters" autocomplete="off">
+          <button id="license-btn" class="btn btn-primary">Activer ma licence</button>
+          <div id="license-msg" class="license-msg"></div>
+        </div>
+
+        <button id="btn-reset" class="btn btn-danger">↺ Réinitialiser ma progression</button>
+      </div>
+      <p class="profile-note">Progression sauvegardée sur cet appareil.</p>
+    </div>
+  </main>
+
+  <nav id="bottom-nav">
+    <button class="nav-btn active" data-view="home">
+      <span class="nav-icon">🏠</span><span>Accueil</span>
+    </button>
+    <button class="nav-btn" data-view="quiz" id="nav-random-quiz">
+      <span class="nav-icon">🎯</span><span>Quiz</span>
+    </button>
+    <button class="nav-btn nav-center" id="btn-speak-word" title="Prononciation">
+      <span class="nav-icon">🎤</span>
+    </button>
+    <button class="nav-btn" data-view="profile">
+      <span class="nav-icon">👤</span><span>Profil</span>
+    </button>
+  </nav>
+
+  <div id="tts-bar" class="tts-bar" style="display:none">
+    <button id="tts-play" class="tts-btn">▶</button>
+    <div class="tts-info">
+      <span id="tts-text"></span>
+      <span id="tts-status" class="tts-status"></span>
+    </div>
+    <button id="tts-close" class="tts-btn">✕</button>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/license.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

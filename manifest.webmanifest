@@ -1,0 +1,18 @@
+{
+  "name": "Réussite Scolaire — BEPC",
+  "short_name": "Réussite Scolaire",
+  "description": "Préparez le BEPC en maths et français avec des quiz corrigés",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050816",
+  "theme_color": "#0a0f2c",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
